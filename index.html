@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy 17th Birthday Saiiii 💕</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffe4ef,#fef6fb);overflow-x:hidden;text-align:center}
+.card{max-width:420px;margin:30px auto;background:#fff8fc;border-radius:24px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.12)}
+img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:6px solid #ffb6d9;box-shadow:0 0 20px #ffc7e3}
+h1{color:#ff5fa2}
+button{width:100%;padding:12px;margin:8px 0;border:none;border-radius:14px;background:#ff8fbe;color:#fff;font-size:16px;cursor:pointer}
+.msg{display:none;background:#fff;border-radius:12px;padding:12px;margin:10px 0;color:#555}
+#final{display:none}
+.heart{position:fixed;font-size:22px;pointer-events:none;animation:fly 1.6s linear forwards}
+@keyframes fly{to{transform:translateY(-120px) scale(1.5);opacity:0}}
+#popup{position:fixed;inset:0;background:#ffd9ea;display:flex;align-items:center;justify-content:center;z-index:99}
+#box{background:white;padding:25px;border-radius:20px;max-width:340px}
+</style></head>
+<body>
+<div id="popup"><div id="box"><h2>🎁 Hey Birthday Girl!</h2><p>Someone who loves you very very much made this just for you. 💕</p><button onclick="start()">Open My Surprise</button></div></div>
+<div class="card">
+<img src="photo.jpg">
+<h1 id="title"></h1>
+<p>To my forever little sister 🤍</p>
+<button onclick="show(0)">🌞 Open when you wake up</button>
+<div class="msg">Good morning birthday princess! Today is all about YOU. Smile, laugh, eat lots of cake and make beautiful memories. Happy 17th Birthday! 🌸</div>
+<button onclick="show(1)">🤗 Open when you need a hug</button>
+<div class="msg">Come here... biggest virtual hug from your Akka. You'll always be my tiny baby and I'll always stand by you. 🫂💕</div>
+<button onclick="show(2)">😂 Open when you need a laugh</button>
+<div class="msg">You're 17 now... but you still owe me chocolates, still steal my clothes and you're still my favourite drama queen. 😂💗</div>
+<button onclick="show(3)">💌 Open when you miss me</button>
+<div class="msg">Close your eyes and imagine me pulling your cheeks. Distance can never change that you'll forever be my little sister. 🤍</div>
+<button onclick="document.getElementById('final').style.display='block';confetti()">🎁 Final Surprise</button>
+<div class="msg" id="final"><b>Happy 17th Birthday Saiiii 💕</b><br><br>I tease you, annoy you and steal your snacks... but I'll always protect you too. I'm so proud of the beautiful person you're becoming. Never doubt yourself because you are stronger and kinder than you know. Keep smiling and chasing your dreams. You'll always be my little baby.<br><br>Love,<br><b>Akka ❤️</b></div>
+<p id="q"></p>
+</div>
+<script>
+let t="Happy 17th Birthday Saiiii 🎂💕",i=0;function type(){if(i<t.length){title.innerHTML+=t[i++];setTimeout(type,90)}}function start(){popup.remove();type()}
+function show(n){document.querySelectorAll('.msg')[n].style.display='block'}
+let qs=["💗 Sisters by chance, best friends by choice.","🌸 Stay soft. Stay kind. Stay you.","✨ Shine bright birthday girl!","🧸 You'll always be my favourite little human.","💕 You are loved more than you know."],x=0;setInterval(()=>{q.innerHTML=qs[x];x=(x+1)%qs.length},2200);
+document.addEventListener('click',e=>{for(let k=0;k<8;k++){let h=document.createElement('div');h.className='heart';h.textContent='💖';h.style.left=(e.clientX+(Math.random()*60-30))+'px';h.style.top=e.clientY+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1600)}})
+setInterval(()=>{let h=document.createElement('div');h.className='heart';h.textContent='💗';h.style.left=Math.random()*innerWidth+'px';h.style.top=innerHeight+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1600)},700)
+function confetti(){for(let i=0;i<80;i++)setTimeout(()=>{let h=document.createElement('div');h.className='heart';h.textContent=['🎉','✨','💖'][Math.floor(Math.random()*3)];h.style.left=Math.random()*innerWidth+'px';h.style.top='80%';document.body.appendChild(h);setTimeout(()=>h.remove(),1600)},i*20)}
+</script></body></html>
